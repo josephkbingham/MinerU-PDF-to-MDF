@@ -1,2 +1,0 @@
-[console_scripts]
-pdf-to-md = pdf_to_md_mineru.cli:main
