@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mineru-pdf-to-md"
+version = "0.1.0"
+description = "Convert PDFs to Markdown with MinerU."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mineru[core]>=2.0.0",
+]
+
+[project.scripts]
+pdf-to-md = "pdf_to_md_mineru.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

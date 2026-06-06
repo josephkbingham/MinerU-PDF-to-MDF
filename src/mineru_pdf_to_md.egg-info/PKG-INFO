@@ -1,0 +1,58 @@
+Metadata-Version: 2.4
+Name: mineru-pdf-to-md
+Version: 0.1.0
+Summary: Convert PDFs to Markdown with MinerU.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: mineru[core]>=2.0.0
+
+# MinerU PDF to Markdown
+
+Small Python scaffold for converting PDFs to Markdown with MinerU. It defaults to the PDF already present in this workspace:
+
+```bash
+pdf-to-md "Magnetics Design Handbook - Lloyd H Dixon Jr.pdf" -o outputs
+```
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install -e .
+```
+
+If this is the first MinerU install on the machine, download the MinerU models expected by your installed version. Recent MinerU releases provide:
+
+```bash
+mineru-models-download -s modelscope -m pipeline
+```
+
+## Convert a PDF
+
+```bash
+pdf-to-md "Magnetics Design Handbook - Lloyd H Dixon Jr.pdf" -o outputs
+```
+
+You can pass a different input PDF:
+
+```bash
+pdf-to-md inputs/example.pdf -o outputs
+```
+
+Pass extra MinerU CLI flags after `--`:
+
+```bash
+pdf-to-md inputs/example.pdf -o outputs -- --lang en
+```
+
+The wrapper auto-detects either the modern `mineru` CLI or the older `magic-pdf` CLI.
+
+## Direct Development Run
+
+Before installing the package, run the CLI from source with:
+
+```bash
+PYTHONPATH=src python -m pdf_to_md_mineru --help
+```
